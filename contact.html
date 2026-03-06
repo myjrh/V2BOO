@@ -1,0 +1,35 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+  <meta charset="UTF-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1.0">
+  <title>Contact - BoostifyX</title>
+  <link rel="stylesheet" href="style.css">
+</head>
+<body class="dark">
+  <div id="sidebar-container"></div>
+  <div class="main-content">
+    <div class="top-bar">
+      <button class="menu-toggle" id="menu-toggle">☰</button>
+      <button class="theme-toggle" id="theme-toggle">🌓</button>
+    </div>
+    <div class="container" style="max-width: 500px;">
+      <div class="card">
+        <h2>Customer Support</h2>
+        <form id="contact-form">
+          <div class="form-group">
+            <label>Your Message</label>
+            <textarea id="contact-message" rows="5" class="form-control" placeholder="How can we help?" required></textarea>
+          </div>
+          <button type="submit" class="btn">Send via WhatsApp</button>
+        </form>
+      </div>
+    </div>
+  </div>
+  <script src="https://www.gstatic.com/firebasejs/8.10.0/firebase-app.js"></script>
+  <script src="https://www.gstatic.com/firebasejs/8.10.0/firebase-auth.js"></script>
+  <script src="https://www.gstatic.com/firebasejs/8.10.0/firebase-firestore.js"></script>
+  <script src="firebase.js"></script>
+  <script src="script.js"></script>
+</body>
+</html>

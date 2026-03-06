@@ -1,0 +1,102 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+  <meta charset="UTF-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1.0">
+  <title>Admin - BoostifyX</title>
+  <link rel="stylesheet" href="style.css">
+  <script src="https://cdn.jsdelivr.net/npm/chart.js"></script>
+</head>
+<body class="dark">
+  <div id="sidebar-container"></div>
+  <div class="main-content">
+    <div class="top-bar">
+      <button class="menu-toggle" id="menu-toggle">☰</button>
+      <button class="theme-toggle" id="theme-toggle">🌓</button>
+    </div>
+    <div class="container">
+      <h1>Admin Dashboard</h1>
+      <div style="display: flex; gap: 1rem; margin: 2rem 0;">
+        <a href="#" class="btn admin-tab" data-target="orders">Orders</a>
+        <a href="#" class="btn admin-tab" data-target="deposits">Deposits</a>
+        <a href="#" class="btn admin-tab" data-target="services">Services</a>
+        <a href="#" class="btn admin-tab" data-target="stats">Stats</a>
+      </div>
+
+      <!-- Orders Section -->
+      <div id="orders" class="admin-section card">
+        <h2>Pending Orders</h2>
+        <div class="table-container">
+          <table>
+            <thead><tr><th>Service</th><th>Link</th><th>Qty</th><th>Price</th><th>Action</th></tr></thead>
+            <tbody id="orders-admin-body"></tbody>
+          </table>
+        </div>
+      </div>
+
+      <!-- Deposits Section -->
+      <div id="deposits" class="admin-section card" style="display: none;">
+        <h2>Pending Deposits</h2>
+        <div class="table-container">
+          <table>
+            <thead><tr><th>User ID</th><th>Amount</th><th>Action</th></tr></thead>
+            <tbody id="deposits-admin-body"></tbody>
+          </table>
+        </div>
+      </div>
+
+      <!-- Services Section -->
+      <div id="services" class="admin-section card" style="display: none;">
+        <h2>Manage Services</h2>
+        <form id="add-service-form" style="margin-bottom: 2rem;">
+          <h3>Add New Service</h3>
+          <div class="form-group">
+            <label>Name</label>
+            <input type="text" id="service-name" class="form-control" required>
+          </div>
+          <div class="form-group">
+            <label>Rate (₹ per unit)</label>
+            <input type="number" id="service-rate" class="form-control" step="0.01" required>
+          </div>
+          <div class="form-group">
+            <label>Min Quantity</label>
+            <input type="number" id="service-min" class="form-control" required>
+          </div>
+          <div class="form-group">
+            <label>Max Quantity</label>
+            <input type="number" id="service-max" class="form-control" required>
+          </div>
+          <div class="form-group">
+            <label>Buying Price (per unit)</label>
+            <input type="number" id="service-buying" class="form-control" step="0.01" required>
+          </div>
+          <button type="submit" class="btn">Add Service</button>
+        </form>
+        <div class="table-container">
+          <table>
+            <thead><tr><th>Name</th><th>Rate</th><th>Min</th><th>Max</th><th>Buying</th><th>Actions</th></tr></thead>
+            <tbody id="services-admin-body"></tbody>
+          </table>
+        </div>
+      </div>
+
+      <!-- Stats Section -->
+      <div id="stats" class="admin-section card" style="display: none;">
+        <h2>Profit Overview</h2>
+        <div class="grid">
+          <div class="card">Total Orders: <span id="total-orders">0</span></div>
+          <div class="card">Total Revenue: <span id="total-revenue">₹0</span></div>
+          <div class="card">Total Cost: <span id="total-cost">₹0</span></div>
+          <div class="card">Total Profit: <span id="total-profit">₹0</span></div>
+        </div>
+        <canvas id="profit-chart" width="400" height="200"></canvas>
+      </div>
+    </div>
+  </div>
+  <script src="https://www.gstatic.com/firebasejs/8.10.0/firebase-app.js"></script>
+  <script src="https://www.gstatic.com/firebasejs/8.10.0/firebase-auth.js"></script>
+  <script src="https://www.gstatic.com/firebasejs/8.10.0/firebase-firestore.js"></script>
+  <script src="firebase.js"></script>
+  <script src="script.js"></script>
+</body>
+</html>
